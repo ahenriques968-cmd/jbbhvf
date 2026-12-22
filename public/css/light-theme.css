@@ -156,3 +156,30 @@ tr:hover td { background: var(--surface); }
 .save-overlay { background: rgba(5, 7, 13, .92); }
 .toast { color: var(--text); background: #0a0f1e; border-color: var(--stroke-hover); box-shadow: 0 8px 30px rgba(0, 0, 0, .55); }
 .toast-error { color: var(--danger); background: #1a0d12; border-color: var(--danger-border); }
+
+/* Payment dialog: navy panel matching the rest of the store. */
+.payment-method-dialog { color: #f1f5fd; background: #0d1726; border-color: #21405f; border-radius: 22px; box-shadow: 0 24px 70px rgba(0, 0, 0, .7); }
+.payment-method-dialog::backdrop { background: rgba(2, 4, 10, .76); }
+.payment-method-close { color: #d5deef; background: #15223a; border-color: #263a5c; }
+.payment-method-close:hover { color: #fff; background: #1d2e4d; }
+.payment-method-eyebrow { color: #7db4f5; }
+#payment-method-intro, .payment-method-note { color: #9aa8c2; }
+.payment-method-note strong { color: #f1f5fd; }
+.payment-method-summary { background: #121d30; border-color: #22304a; }
+.payment-method-price { color: #5fd6a2; }
+.payment-method-option, .payment-method-binance-gift-card, .payment-method-card, .payment-method-paypal { color: #f1f5fd; background: #121d30; border-color: #26364f; }
+.payment-method-options .payment-method-option:hover { background: #1a2942; border-color: #4a75b8; box-shadow: none; }
+.payment-method-option .payment-method-copy > span { color: #a9b7d0; }
+.payment-method-card { background: #12244c; border-color: #2b4f95; }
+.payment-method-binance-gift-card { background: #122746; border-color: #28517f; }
+.payment-method-paypal { background: #10213a; border-color: #234468; }
+.payment-method-card .payment-method-icon, .payment-method-paypal .payment-method-icon, .payment-method-binance-gift-card .payment-method-icon { color: #fff; background: #2563eb; }
+.payment-method-brands > span { color: #e8eefc; background: #0d1726; border-color: #2b4f95; }
+.payment-method-option:focus-visible, .payment-method-close:focus-visible, .payment-card-advice-actions button:focus-visible { outline-color: #7db4f5; }
+.payment-method-error { color: #fca5a5; background: #2a131b; }
+.payment-card-advice { background: #121d30; border-color: #2b4f95; }
+.payment-card-advice h3 { color: #f1f5fd; }
+.payment-card-advice p { color: #b6c2d9; }
+.payment-card-advice-actions button { border-color: #2b4f95; }
+.payment-card-back { color: #d5deef; background: #0d1726; }
+.payment-card-continue { color: #fff; background: #2563eb; border-color: #2563eb !important; }
