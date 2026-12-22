@@ -167,13 +167,13 @@ tr:hover td { background: var(--surface); }
 .payment-method-note strong { color: #f1f5fd; }
 .payment-method-summary { background: #121d30; border-color: #22304a; }
 .payment-method-price { color: #5fd6a2; }
-.payment-method-option, .payment-method-binance-gift-card, .payment-method-card, .payment-method-paypal { color: #f1f5fd; background: #121d30; border-color: #26364f; }
+.payment-method-option, .payment-method-binance-gift-card, .payment-method-card, .payment-method-paypal, .payment-method-pix { color: #f1f5fd; background: #121d30; border-color: #26364f; }
 .payment-method-options .payment-method-option:hover { background: #1a2942; border-color: #4a75b8; box-shadow: none; }
 .payment-method-option .payment-method-copy > span { color: #a9b7d0; }
 .payment-method-card { background: #12244c; border-color: #2b4f95; }
 .payment-method-binance-gift-card { background: #122746; border-color: #28517f; }
 .payment-method-paypal { background: #10213a; border-color: #234468; }
-.payment-method-card .payment-method-icon, .payment-method-paypal .payment-method-icon, .payment-method-binance-gift-card .payment-method-icon { color: #fff; background: #2563eb; }
+.payment-method-card .payment-method-icon, .payment-method-paypal .payment-method-icon, .payment-method-pix .payment-method-icon, .payment-method-binance-gift-card .payment-method-icon { color: #fff; background: #2563eb; }
 .payment-method-brands > span { color: #e8eefc; background: #0d1726; border-color: #2b4f95; }
 .payment-method-option:focus-visible, .payment-method-close:focus-visible, .payment-card-advice-actions button:focus-visible { outline-color: #7db4f5; }
 .payment-method-error { color: #fca5a5; background: #2a131b; }

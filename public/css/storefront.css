@@ -735,6 +735,10 @@ body.payment-method-open { overflow: hidden; }
 .payment-method-paypal:hover { background: #e4f0ff; border-color: #93c5fd; }
 .payment-method-paypal .payment-method-icon { color: #fff; background: #1769aa; }
 .payment-method-paypal .payment-method-copy > span { color: #3e5877; }
+.payment-method-pix { color: #0b4f47; background: #ecfdf8; border-color: #a7e8da; }
+.payment-method-pix:hover { background: #dcf9f1; border-color: #6fd6c2; }
+.payment-method-pix .payment-method-icon { color: #fff; background: #0f8a7d; }
+.payment-method-pix .payment-method-copy > span { color: #35655f; }
 .payment-method-telegram { color: #15546b; background: #effaff; border-color: #b9e6f5; }
 .payment-method-telegram:hover { background: #e3f7fd; border-color: #86d1e9; }
 .payment-method-telegram .payment-method-icon { color: #fff; background: #159ac0; }

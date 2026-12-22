@@ -45,7 +45,10 @@
       icon: '<path d="m12 3 4 4-4 4-4-4 4-4Zm0 10 4 4-4 4-4-4 4-4ZM3 12l3-3 3 3-3 3-3-3Zm12 0 3-3 3 3-3 3-3-3Z"/>' },
     { id: 'paypal', label: 'PayPal', description: 'Request PayPal payment on Telegram',
       instructions: 'I would like to pay with PayPal. Please send me the payment instructions.',
-      icon: '<path d="M7 20H4l3-16h7c4 0 6 2 5 6-1 4-3 6-7 6H9l-2 4Zm3-7h3c2 0 3-1 4-3 .5-2-.5-3-3-3h-2l-2 6Z"/>' }
+      icon: '<path d="M7 20H4l3-16h7c4 0 6 2 5 6-1 4-3 6-7 6H9l-2 4Zm3-7h3c2 0 3-1 4-3 .5-2-.5-3-3-3h-2l-2 6Z"/>' },
+    { id: 'pix', label: 'PIX', description: 'Request PIX payment on Telegram',
+      instructions: 'I would like to pay with PIX. Please send me the PIX key and payment instructions.',
+      icon: '<path d="m12 3 9 9-9 9-9-9 9-9ZM7 7l5 5 5-5M7 17l5-5 5 5"/>' }
   ];
 
   function paymentMethodById(id) {
@@ -128,7 +131,7 @@
         '<div class="payment-card-advice-actions"><button type="button" class="payment-card-back">Back</button><button type="button" class="payment-card-continue">Continue to KruzPay</button></div>' +
       '</section>' +
       '<p class="payment-method-error" role="alert" hidden></p>' +
-      '<p class="payment-method-note">Crypto, Binance Gift Card and PayPal continue on Telegram.</p>';
+      '<p class="payment-method-note">Crypto, Binance Gift Card, PayPal and PIX continue on Telegram.</p>';
     dialog.querySelector('.payment-method-product').textContent = order.title || 'All folders/packs';
     dialog.querySelector('.payment-method-price').textContent = '$' + (Number(order.price) || 0).toFixed(2) + ' USD';
     var options = dialog.querySelectorAll('[data-payment-method]');
