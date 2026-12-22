@@ -1,26 +1,10 @@
 (function (global) {
-  var MASKED_PRODUCT_NAME = 'Digital Ebook';
 
   function normalizeOrigin(u) {
     try { return new URL(u).origin; } catch (e) { return ''; }
   }
 
-  function pickMaskedName(custom) {
-    if (custom && String(custom).trim()) return String(custom).trim();
-    return MASKED_PRODUCT_NAME;
-  }
 
-  function ebooksSuccessUrl(ebooksOrigin, price, maskedName, displayTitle, videoId) {
-    var origin = normalizeOrigin(String(ebooksOrigin || '').replace(/\/+$/, ''));
-    if (!origin) return null;
-    var p = new URLSearchParams();
-    p.set('status', 'success');
-    p.set('product_name', pickMaskedName(maskedName));
-    if (displayTitle) p.set('display_title', String(displayTitle));
-    p.set('amount', String(price));
-    if (videoId) p.set('video_id', String(videoId));
-    return origin + '/?' + p.toString();
-  }
 
   // The main server forwards only the purchase identity to Secure.
   // Secure resolves the price and creates the PayPal order.
@@ -140,7 +124,7 @@
       }).join('') + '</div>' +
       '<section class="payment-card-advice" hidden aria-labelledby="payment-card-advice-title">' +
         '<h3 id="payment-card-advice-title">Before you pay</h3>' +
-        '<p>Choose card, Apple Pay or Google Pay when available. <strong>Avoid Stix; it may require extra steps.</strong> <strong>The payment provider may request identity verification. This is handled by the provider and is not linked to this content website.</strong></p>' +
+        '<p>Choose card, Apple Pay or Google Pay when available. <strong>Avoid Stix; it may require extra steps.</strong> <strong>The payment provider may request identity verification. This is handled by the provider.</strong></p>' +
         '<div class="payment-card-advice-actions"><button type="button" class="payment-card-back">Back</button><button type="button" class="payment-card-continue">Continue to KruzPay</button></div>' +
       '</section>' +
       '<p class="payment-method-error" role="alert" hidden></p>' +
@@ -302,7 +286,7 @@
     overlay.innerHTML =
       '<div class="cc-box" role="dialog" aria-modal="true" aria-labelledby="cc-title" aria-describedby="cc-text">' +
         '<h2 id="cc-title">Going to secure checkout</h2>' +
-        '<p id="cc-text">For your privacy, a discreet name is shown instead of the video title.</p>' +
+        '<p id="cc-text">The payment provider receives the real product name.</p>' +
         '<div class="cc-actions"><button type="button" class="cc-cancel">Cancel</button>' +
         '<button type="button" class="cc-go">Continue</button></div>' +
       '</div>';
@@ -888,10 +872,7 @@
   }
 
   global.Storefront = {
-    MASKED_PRODUCT_NAME: MASKED_PRODUCT_NAME,
     normalizeOrigin: normalizeOrigin,
-    pickMaskedName: pickMaskedName,
-    ebooksSuccessUrl: ebooksSuccessUrl,
     checkoutUrl: checkoutUrl,
     bundleCheckoutUrl: bundleCheckoutUrl,
     telegramSupportUrl: telegramSupportUrl,

@@ -279,7 +279,6 @@ function sendPayJSRCheckoutPage(res, payload) {
     siteName,
     checkoutUrl,
     realTitle,
-    maskedLabel,
 
     listAmountMajor,
     listCurrency,
@@ -314,8 +313,8 @@ function sendPayJSRCheckoutPage(res, payload) {
         <p class="label">Your order</p>
         <p class="real">${escapeHtml(realTitle)}</p>
         <div class="privacy-callout" role="status">
-          <strong>Privacy</strong>
-          <span>Processor sees a neutral label (<span style="font-family:ui-monospace,monospace;color:var(--primary)">${escapeHtml(maskedLabel)}</span>). Your bank statement stays discreet.</span>
+          <strong>Product</strong>
+          <span>The payment provider receives this same product name.</span>
         </div>
         <div class="fx-panel">
           <p class="label">List price</p>
@@ -392,8 +391,7 @@ export function registerPayjsrRoutes(app, { siteName, getVideoForCheckout, getAl
         return res.status(400).send('Unsupported currency. Use ZAR, USD or EUR.');
       }
 
-      const masked = String(q.product_name || 'Digital Ebook').trim() || 'Digital Ebook';
-      const real = isBundle ? 'All videos and folders' : String(video.title || q.display_title || masked).trim();
+      const real = isBundle ? '18+ videos: all videos and folders' : `18+ video: ${String(video.title || videoId).trim()}`;
       const canceled = String(q.payment_canceled || '').toLowerCase() === 'true';
       const wantJson =
         String(q.format || '').toLowerCase() === 'json' ||
@@ -418,7 +416,7 @@ export function registerPayjsrRoutes(app, { siteName, getVideoForCheckout, getAl
           body: JSON.stringify({
             amount: amountNumber,
             currency: listCurrency,
-            name: masked.slice(0, 120),
+            name: real.slice(0, 120),
             success_url: successUrl,
             reference,
             metadata: isBundle
@@ -445,7 +443,7 @@ export function registerPayjsrRoutes(app, { siteName, getVideoForCheckout, getAl
           checkout_url: checkoutUrl,
           amount: amountNumber,
           currency_list: listCurrency,
-          product_name: masked,
+          product_name: real,
           display_title: real,
         });
       }
@@ -459,7 +457,6 @@ export function registerPayjsrRoutes(app, { siteName, getVideoForCheckout, getAl
         siteName: siteName || 'Checkout',
         checkoutUrl,
         realTitle: real,
-        maskedLabel: masked,
         zarAmountMajor: '',
         zarAmountMinor: 0,
         listAmountMajor: amountNumber.toFixed(2),

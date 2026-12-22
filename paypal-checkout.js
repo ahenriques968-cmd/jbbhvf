@@ -1,5 +1,4 @@
 import crypto from 'node:crypto';
-import { paypalPurchaseLabel } from './paypal-label.js';
 
 const PAYPAL_API = {
   live: 'https://api-m.paypal.com',
@@ -78,7 +77,7 @@ export function registerPaypalRoutes(app, { getVideoForCheckout, getAllVideosFor
       }
       const videoId = String(req.body?.video_id || '').trim();
       const orderKey = crypto.randomUUID();
-      const productName = paypalPurchaseLabel(orderKey);
+      let productName;
       let purchaseUnit;
       if (videoId) {
         if (typeof getVideoForCheckout !== 'function') {
@@ -88,6 +87,7 @@ export function registerPaypalRoutes(app, { getVideoForCheckout, getAllVideosFor
         if (!video || !video.is_active || video.is_free || !(Number(video.price) > 0)) {
           return res.status(404).json({ ok: false, error: 'This video is unavailable for purchase.' });
         }
+        productName = `18+ video: ${String(video.title || video.id).trim()}`.slice(0, 127);
         purchaseUnit = {
           custom_id: `video:${video.id}`,
           description: productName,
@@ -101,6 +101,7 @@ export function registerPaypalRoutes(app, { getVideoForCheckout, getAllVideosFor
         if (!videos.some((video) => !video.is_free && Number(video.price) > 0)) {
           return res.status(404).json({ ok: false, error: 'The full-content offer is not available.' });
         }
+        productName = '18+ videos: all videos and folders';
         purchaseUnit = {
           custom_id: 'full-content-v1',
           description: productName,
