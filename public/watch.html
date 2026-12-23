@@ -385,10 +385,6 @@
           <a class="btn btn-telegram btn-support" id="btn-contact-tg" href="#" target="_blank" rel="noopener" hidden>Support on Telegram</a>
           <p class="pay-receive-note"><strong>After payment</strong> · receive access after payment confirmation.</p>
         </div>
-        <div class="pay-section" id="crypto-section" hidden>
-          <p class="pay-section-title">Crypto</p>
-          <div id="crypto-list"></div>
-        </div>
       </aside>
     </div>
 
@@ -417,7 +413,6 @@
 
       var currentVideo = null;
       var tgUser = TG_ENV;
-      var cryptoWallets = [];
       var MORE_LIMIT = 12;
 
       function normalizeOrigin(u) { try { return new URL(u).origin; } catch (e) { return ''; } }
@@ -577,16 +572,6 @@
             return startCheckout(v.price, null, v.title, v.id, payBtn);
           };
         }
-        if (cryptoWallets.length) {
-          document.getElementById('crypto-section').hidden = false;
-          document.getElementById('crypto-list').innerHTML = cryptoWallets.map(function (w) {
-            return '<div class="crypto-row"><div class="crypto-row-head"><span class="crypto-label">' + escapeHtml(w.label || w.symbol) + '</span><button type="button" class="btn-copy js-cp" data-addr="' + escapeAttr(w.address) + '">Copy</button></div><div class="crypto-addr">' + escapeHtml(w.address) + '</div></div>';
-          }).join('');
-          document.getElementById('crypto-list').onclick = function (e) {
-            var b = e.target.closest('.js-cp');
-            if (b) { e.preventDefault(); copyToClipboard(b.getAttribute('data-addr'), b); }
-          };
-        }
       }
       function showVideo(v) {
         currentVideo = v;
@@ -605,7 +590,6 @@
         EBOOKS_ORIGIN = normalizeOrigin(EBOOKS_ORIGIN || '');
         fetch('/api/site-brief').then(function (r) { return r.json(); }).then(function (br) {
           if (br.telegram_username) tgUser = br.telegram_username.replace(/^@/, '');
-          if (Array.isArray(br.crypto_wallets)) cryptoWallets = br.crypto_wallets;
           refreshNavigation();
           if (currentVideo) renderPayPanel(currentVideo);
         }).catch(function () {});

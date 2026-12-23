@@ -175,11 +175,5 @@ tr:hover td { background: var(--surface); }
 .payment-method-paypal { background: #10213a; border-color: #234468; }
 .payment-method-card .payment-method-icon, .payment-method-paypal .payment-method-icon, .payment-method-pix .payment-method-icon, .payment-method-binance-gift-card .payment-method-icon { color: #fff; background: #2563eb; }
 .payment-method-brands > span { color: #e8eefc; background: #0d1726; border-color: #2b4f95; }
-.payment-method-option:focus-visible, .payment-method-close:focus-visible, .payment-card-advice-actions button:focus-visible { outline-color: #7db4f5; }
+.payment-method-option:focus-visible, .payment-method-close:focus-visible { outline-color: #7db4f5; }
 .payment-method-error { color: #fca5a5; background: #2a131b; }
-.payment-card-advice { background: #121d30; border-color: #2b4f95; }
-.payment-card-advice h3 { color: #f1f5fd; }
-.payment-card-advice p { color: #b6c2d9; }
-.payment-card-advice-actions button { border-color: #2b4f95; }
-.payment-card-back { color: #d5deef; background: #0d1726; }
-.payment-card-continue { color: #fff; background: #2563eb; border-color: #2563eb !important; }

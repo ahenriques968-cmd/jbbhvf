@@ -50,7 +50,7 @@
     for (var i = 0; i < loc.weight; i++) LOCALE_BAG.push(loc);
   });
 
-  var PROMO = { title: 'All Content Promo', price: 100 };
+  var PROMO = { title: 'All Content Promo', price: 150 };
 
   function escapeHtml(s) {
     return String(s == null ? '' : s)

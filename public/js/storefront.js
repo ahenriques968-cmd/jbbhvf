@@ -34,7 +34,7 @@
   }
 
   var PAYMENT_METHODS = [
-    { id: 'card', label: 'Card', description: 'Instantly after payment',
+    { id: 'card', label: 'Card', description: 'Continue on Telegram',
       instructions: 'I would like to pay by credit or debit card. Please send me a secure card payment link.',
       icon: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/>' },
     { id: 'crypto', label: 'Crypto', description: 'Continue on Telegram',
@@ -74,17 +74,6 @@
     if (!paymentMethodById(methodId)) throw new Error('Please choose a payment method.');
     if (!setCheckoutProcessing(button)) return false;
     try {
-      if (methodId === 'card') {
-        var response = await global.fetch('/api/kruzpay/links', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(item.id ? { video_id: item.id } : { bundle: true }), signal: signal
-        });
-        var result = await response.json();
-        if (!response.ok || !result.url) throw new Error(result.error || 'Card checkout is unavailable.');
-        if (signal && signal.aborted) return false;
-        global.location.assign(result.url);
-        return true;
-      }
       var contact = String(username || '').trim().replace(/^@/, '');
       if (!contact) {
         var response = await global.fetch('/api/site-brief', { signal: signal });
@@ -125,13 +114,8 @@
           (method.id === 'card' ? '<span class="payment-method-brands" aria-label="Apple Pay and Google Pay"><span class="payment-brand-apple"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.5c0-2 1.6-3 1.7-3.1-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.2.8s-1.7-.8-2.8-.8c-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.5 2.3 2.6 2.2 1-.1 1.4-.7 2.7-.7s1.6.7 2.8.7 1.9-1.1 2.6-2.2c.8-1.2 1.1-2.3 1.1-2.4 0 0-2-.8-2-4ZM14.3 6.4c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.6.6-1.1 1.7-1 2.6 1 0 2-.5 2.7-1.2Z"/></svg>Pay</span><span class="payment-brand-google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.1v5h6.6c3.9-3.6 6.1-8.8 6.1-14.8Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5c-1.8 1.2-4 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.6 27.8a12 12 0 0 1 0-7.6V15H5.8a20 20 0 0 0 0 18l6.8-5.2Z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3l5.9-5.9A19.7 19.7 0 0 0 24 4 20 20 0 0 0 5.8 15l6.8 5.2C14.2 15.6 18.7 12 24 12Z"/></svg>Pay</span></span>' : '') +
           '<span class="payment-method-arrow" aria-hidden="true">›</span></button>';
       }).join('') + '</div>' +
-      '<section class="payment-card-advice" hidden aria-labelledby="payment-card-advice-title">' +
-        '<h3 id="payment-card-advice-title">Before you pay</h3>' +
-        '<p>Choose card, Apple Pay or Google Pay when available. <strong>Avoid Stix; it may require extra steps.</strong> <strong>The payment provider may request identity verification. This is handled by the provider.</strong></p>' +
-        '<div class="payment-card-advice-actions"><button type="button" class="payment-card-back">Back</button><button type="button" class="payment-card-continue">Continue to KruzPay</button></div>' +
-      '</section>' +
       '<p class="payment-method-error" role="alert" hidden></p>' +
-      '<p class="payment-method-note">Crypto, Binance Gift Card, PayPal and PIX continue on Telegram.</p>';
+      '<p class="payment-method-note">All payment methods continue on Telegram.</p>';
     dialog.querySelector('.payment-method-product').textContent = order.title || 'All folders/packs';
     dialog.querySelector('.payment-method-price').textContent = '$' + (Number(order.price) || 0).toFixed(2) + ' USD';
     var options = dialog.querySelectorAll('[data-payment-method]');
@@ -155,15 +139,7 @@
         if (previousFocus && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
       }
     });
-    var methodList = dialog.querySelector('.payment-method-options');
-    var advice = dialog.querySelector('.payment-card-advice');
     var error = dialog.querySelector('.payment-method-error');
-    function returnToMethods() {
-      advice.hidden = true;
-      methodList.hidden = false;
-      error.hidden = true;
-      dialog.querySelector('[data-payment-method="card"]').focus();
-    }
     function startSelectedMethod(option) {
       if (pending || !dialog.open) return;
       pending = true;
@@ -171,37 +147,18 @@
       error.hidden = true;
       // Keep the chosen option enabled until requestPaymentMethods marks it busy.
       options.forEach(function (other) { if (other !== option) other.disabled = true; });
-      var continueButton = dialog.querySelector('.payment-card-continue');
-      var isCard = option.getAttribute('data-payment-method') === 'card';
-      if (isCard) {
-        continueButton.disabled = true;
-        continueButton.setAttribute('aria-busy', 'true');
-        continueButton.classList.add('is-processing');
-        continueButton.textContent = 'Opening checkout…';
-      }
-      function restoreContinueButton() {
-        if (!isCard) return;
-        continueButton.disabled = false;
-        continueButton.removeAttribute('aria-busy');
-        continueButton.classList.remove('is-processing');
-        continueButton.textContent = 'Continue to KruzPay';
-      }
       dialog.setAttribute('aria-busy', 'true');
       requestPaymentMethods(order, username, option, option.getAttribute('data-payment-method'), controller.signal)
         .then(function (navigating) {
           if (controller.signal.aborted) return;
           if (navigating) close();
           else {
-            restoreContinueButton();
-            if (option.getAttribute('data-payment-method') === 'card') returnToMethods();
             error.textContent = 'Could not continue. Please try again.';
             error.hidden = false;
           }
         })
         .catch(function () {
           if (!controller.signal.aborted && dialog.open) {
-            restoreContinueButton();
-            if (option.getAttribute('data-payment-method') === 'card') returnToMethods();
             error.textContent = 'Could not continue. Please try again shortly.';
             error.hidden = false;
           }
@@ -211,21 +168,8 @@
           dialog.removeAttribute('aria-busy');
         });
     }
-    dialog.querySelector('.payment-card-back').addEventListener('click', returnToMethods);
-    dialog.querySelector('.payment-card-continue').addEventListener('click', function () {
-      startSelectedMethod(dialog.querySelector('[data-payment-method="card"]'));
-    });
     options.forEach(function (option) {
-      option.addEventListener('click', function () {
-        if (option.getAttribute('data-payment-method') === 'card') {
-          methodList.hidden = true;
-          advice.hidden = false;
-          error.hidden = true;
-          dialog.querySelector('.payment-card-continue').focus();
-          return;
-        }
-        startSelectedMethod(option);
-      });
+      option.addEventListener('click', function () { startSelectedMethod(option); });
     });
     document.body.appendChild(dialog);
     try { dialog.showModal(); } catch (error) { dialog.remove(); throw error; }
