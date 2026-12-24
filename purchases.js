@@ -191,7 +191,7 @@ export function createPurchaseRecorder(getSupabase) {
     const payer = paypalPayer(order);
     const orderId = String(order?.id || extras.order_id || extras.transaction_id || '').trim();
     const title = extras.title
-      || (customId === 'full-content-v1' ? 'All Content Promo' : unit?.description)
+      || (customId === 'full-content-v1' ? 'BEST SELLER PACK 1TB' : unit?.description)
       || '';
 
     return insertPurchase({
@@ -221,7 +221,7 @@ export function createPurchaseRecorder(getSupabase) {
     const payer = payjsrPayer(session);
     const reference = String(session?.reference || extras.reference || extras.transaction_id || '').trim();
     const amount = extras.amount ?? session?.amount;
-    const title = extras.title || meta.display_title || (isBundle ? 'All videos and folders' : '');
+    const title = extras.title || meta.display_title || (isBundle ? 'BEST SELLER PACK 1TB' : '');
 
     return insertPurchase({
       video_id: videoId,

@@ -34,21 +34,21 @@
   }
 
   var PAYMENT_METHODS = [
-    { id: 'card', label: 'Card', description: 'Continue on Telegram',
+    { id: 'binance-gift-card', label: 'Gift Card', badge: 'Recommended', description: 'Continue on Telegram',
+      instructions: 'I would like to pay with a Gift Card. Please send me the payment instructions.',
+      icon: '<path d="m12 3 4 4-4 4-4-4 4-4Zm0 10 4 4-4 4-4-4 4-4ZM3 12l3-3 3 3-3 3-3-3Zm12 0 3-3 3 3-3 3-3-3Z"/>' },
+    { id: 'card', label: 'Card', description: 'Continue on Telegram temporarily',
       instructions: 'I would like to pay by credit or debit card. Please send me a secure card payment link.',
       icon: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/>' },
-    { id: 'crypto', label: 'Crypto', description: 'Continue on Telegram',
-      instructions: 'I would like to pay with cryptocurrency. Please send me the supported coins, network and payment instructions.',
-      icon: '<circle cx="9" cy="9" r="6"/><path d="M14 8a6 6 0 1 1-6 6M7 7h4M9 5v8M7 11h4"/>' },
-    { id: 'binance-gift-card', label: 'Binance Gift Card', description: 'Continue on Telegram',
-      instructions: 'I would like to pay with a Binance Gift Card. Please send me the payment instructions.',
-      icon: '<path d="m12 3 4 4-4 4-4-4 4-4Zm0 10 4 4-4 4-4-4 4-4ZM3 12l3-3 3 3-3 3-3-3Zm12 0 3-3 3 3-3 3-3-3Z"/>' },
-    { id: 'paypal', label: 'PayPal', description: 'Request PayPal payment on Telegram',
-      instructions: 'I would like to pay with PayPal. Please send me the payment instructions.',
-      icon: '<path d="M7 20H4l3-16h7c4 0 6 2 5 6-1 4-3 6-7 6H9l-2 4Zm3-7h3c2 0 3-1 4-3 .5-2-.5-3-3-3h-2l-2 6Z"/>' },
     { id: 'pix', label: 'PIX', description: 'Request PIX payment on Telegram',
       instructions: 'I would like to pay with PIX. Please send me the PIX key and payment instructions.',
-      icon: '<path d="m12 3 9 9-9 9-9-9 9-9ZM7 7l5 5 5-5M7 17l5-5 5 5"/>' }
+      icon: '<path d="m12 3 9 9-9 9-9-9 9-9ZM7 7l5 5 5-5M7 17l5-5 5 5"/>' },
+    { id: 'crypto', label: 'Crypto', description: 'View addresses or continue on Telegram',
+      instructions: 'I would like to pay with cryptocurrency. Please send me the supported coins, network and payment instructions.',
+      icon: '<circle cx="9" cy="9" r="6"/><path d="M14 8a6 6 0 1 1-6 6M7 7h4M9 5v8M7 11h4"/>' },
+    { id: 'paypal', label: 'PayPal', description: 'Request PayPal payment on Telegram',
+      instructions: 'I would like to pay with PayPal. Please send me the payment instructions.',
+      icon: '<path d="M7 20H4l3-16h7c4 0 6 2 5 6-1 4-3 6-7 6H9l-2 4Zm3-7h3c2 0 3-1 4-3 .5-2-.5-3-3-3h-2l-2 6Z"/>' }
   ];
 
   function paymentMethodById(id) {
@@ -110,12 +110,17 @@
       '<div class="payment-method-options">' + PAYMENT_METHODS.map(function (method) {
         return '<button type="button" class="payment-method-option payment-method-' + method.id + '" data-payment-method="' + method.id + '">' +
           '<span class="payment-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + method.icon + '</svg></span>' +
-          '<span class="payment-method-copy"><strong>' + method.label + '</strong><span>' + method.description + '</span></span>' +
-          (method.id === 'card' ? '<span class="payment-method-brands" aria-label="Apple Pay and Google Pay"><span class="payment-brand-apple"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.5c0-2 1.6-3 1.7-3.1-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.2.8s-1.7-.8-2.8-.8c-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.5 2.3 2.6 2.2 1-.1 1.4-.7 2.7-.7s1.6.7 2.8.7 1.9-1.1 2.6-2.2c.8-1.2 1.1-2.3 1.1-2.4 0 0-2-.8-2-4ZM14.3 6.4c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.6.6-1.1 1.7-1 2.6 1 0 2-.5 2.7-1.2Z"/></svg>Pay</span><span class="payment-brand-google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.1v5h6.6c3.9-3.6 6.1-8.8 6.1-14.8Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5c-1.8 1.2-4 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.6 27.8a12 12 0 0 1 0-7.6V15H5.8a20 20 0 0 0 0 18l6.8-5.2Z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3l5.9-5.9A19.7 19.7 0 0 0 24 4 20 20 0 0 0 5.8 15l6.8 5.2C14.2 15.6 18.7 12 24 12Z"/></svg>Pay</span></span>' : '') +
+          '<span class="payment-method-copy"><strong>' + method.label +
+            (method.badge ? ' <em class="payment-method-badge">' + method.badge + '</em>' : '') +
+            '</strong><span>' + method.description + '</span></span>' +
           '<span class="payment-method-arrow" aria-hidden="true">›</span></button>';
       }).join('') + '</div>' +
+      '<section class="payment-crypto" hidden aria-label="Crypto addresses">' +
+        '<div class="payment-crypto-list"></div>' +
+        '<div class="payment-crypto-actions"><button type="button" class="payment-crypto-back">Back</button><button type="button" class="payment-crypto-telegram">Continue on Telegram</button></div>' +
+      '</section>' +
       '<p class="payment-method-error" role="alert" hidden></p>' +
-      '<p class="payment-method-note">All payment methods continue on Telegram.</p>';
+      '<p class="payment-method-note">Card, PIX, Gift Card and PayPal continue on Telegram. Crypto addresses appear when available.</p>';
     dialog.querySelector('.payment-method-product').textContent = order.title || 'All folders/packs';
     dialog.querySelector('.payment-method-price').textContent = '$' + (Number(order.price) || 0).toFixed(2) + ' USD';
     var options = dialog.querySelectorAll('[data-payment-method]');
@@ -169,7 +174,58 @@
         });
     }
     options.forEach(function (option) {
-      option.addEventListener('click', function () { startSelectedMethod(option); });
+      option.addEventListener('click', function () {
+        if (option.getAttribute('data-payment-method') === 'crypto') showCryptoAddresses(option);
+        else startSelectedMethod(option);
+      });
+    });
+    var methodList = dialog.querySelector('.payment-method-options');
+    var crypto = dialog.querySelector('.payment-crypto');
+    var cryptoOption = dialog.querySelector('[data-payment-method="crypto"]');
+    function showCryptoAddresses(option) {
+      if (pending) return;
+      pending = true;
+      global.fetch('/api/site-brief')
+        .then(function (response) { return response.ok ? response.json() : {}; })
+        .catch(function () { return {}; })
+        .then(function (brief) {
+          pending = false;
+          if (!dialog.open) return;
+          var wallets = brief.crypto_wallets || [];
+          // No wallet configured: go straight to Telegram.
+          if (!wallets.length) return startSelectedMethod(option);
+          var list = crypto.querySelector('.payment-crypto-list');
+          list.textContent = '';
+          wallets.forEach(function (wallet) {
+            var row = document.createElement('div');
+            var name = document.createElement('strong');
+            var address = document.createElement('code');
+            var copy = document.createElement('button');
+            row.className = 'payment-crypto-row';
+            name.textContent = wallet.label || wallet.symbol;
+            address.textContent = wallet.address;
+            copy.type = 'button';
+            copy.textContent = 'Copy';
+            copy.addEventListener('click', function () {
+              global.navigator.clipboard.writeText(wallet.address)
+                .then(function () { copy.textContent = 'Copied'; })
+                .catch(function () { copy.textContent = 'Select and copy'; });
+            });
+            row.append(name, copy, address);
+            list.appendChild(row);
+          });
+          methodList.hidden = true;
+          crypto.hidden = false;
+          crypto.querySelector('.payment-crypto-back').focus();
+        });
+    }
+    crypto.querySelector('.payment-crypto-back').addEventListener('click', function () {
+      crypto.hidden = true;
+      methodList.hidden = false;
+      cryptoOption.focus();
+    });
+    crypto.querySelector('.payment-crypto-telegram').addEventListener('click', function () {
+      startSelectedMethod(cryptoOption);
     });
     document.body.appendChild(dialog);
     try { dialog.showModal(); } catch (error) { dialog.remove(); throw error; }

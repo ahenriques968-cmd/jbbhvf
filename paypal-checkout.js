@@ -4,7 +4,7 @@ const PAYPAL_API = {
   live: 'https://api-m.paypal.com',
   sandbox: 'https://api-m.sandbox.paypal.com',
 };
-const BUNDLE_PRICE = '150.00';
+const BUNDLE_PRICE = '130.00';
 
 function paypalConfig() {
   const clientId = String(process.env.PAYPAL_CLIENT_ID || '').trim();
@@ -153,7 +153,7 @@ export function registerPaypalRoutes(app, { getVideoForCheckout, getAllVideosFor
           const unit = getPurchaseUnit(capture)?.purchaseUnit;
           const video = unit?.custom_id?.startsWith('video:') && typeof getVideoForCheckout === 'function'
             ? await getVideoForCheckout(unit.custom_id.slice('video:'.length)) : null;
-          await recordPaypalPurchase(capture, { title: unit?.custom_id === 'full-content-v1' ? 'All Content Promo' : video?.title || 'Your purchase' });
+          await recordPaypalPurchase(capture, { title: unit?.custom_id === 'full-content-v1' ? 'BEST SELLER PACK 1TB' : video?.title || 'Your purchase' });
         } catch (saveError) {
           console.error('PayPal purchase save failed:', saveError.message);
         }
@@ -179,7 +179,7 @@ export function registerPaypalRoutes(app, { getVideoForCheckout, getAllVideosFor
       let title = 'Your purchase';
       let productLink = '';
       if (verified.purchaseUnit.custom_id === 'full-content-v1') {
-        title = 'All Content Promo';
+        title = 'BEST SELLER PACK 1TB';
       } else {
         const videoId = verified.purchaseUnit.custom_id.slice('video:'.length);
         const video = typeof getVideoForCheckout === 'function' ? await getVideoForCheckout(videoId) : null;

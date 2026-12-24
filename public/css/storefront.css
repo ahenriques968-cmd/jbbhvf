@@ -717,9 +717,6 @@ body.payment-method-open { overflow: hidden; }
 .payment-method-copy { flex: 1; min-width: 0; }
 .payment-method-copy strong { display: block; font-size: .86rem; font-weight: 750; line-height: 1.4; }
 .payment-method-copy > span { display: block; margin-top: .15rem; color: #526078; font-size: .69rem; line-height: 1.45; }
-.payment-method-brands { display: inline-flex; align-items: center; gap: .3rem; flex-shrink: 0; }
-.payment-method-brands > span { display: inline-flex; align-items: center; gap: .12rem; padding: .2rem .3rem; border: 1px solid #dce2ed; border-radius: 6px; background: #fff; font-size: .58rem; font-weight: 700; white-space: nowrap; }
-.payment-method-brands svg { width: 15px; height: 15px; }
 .payment-method-note { font-size: .68rem; }
 .payment-method-note strong { color: #172033; }
 .payment-method-arrow { flex-shrink: 0; font-size: 1.5rem; line-height: 1; }
@@ -752,5 +749,14 @@ body.payment-method-open { overflow: hidden; }
   .payment-method-dialog h2 { font-size: 1.12rem; }
   .payment-method-summary { align-items: flex-start; flex-direction: column; gap: .35rem; }
   .payment-method-option { gap: .6rem; padding: .65rem; }
-  .payment-method-brands { flex-direction: column; gap: .2rem; }
 }
+
+.payment-method-badge { display: inline-block; margin-left: .35rem; padding: .1rem .45rem; border-radius: 999px; color: #fff; background: #2563eb; font-size: .58rem; font-style: normal; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; vertical-align: middle; }
+.payment-method-options[hidden], .payment-crypto[hidden] { display: none; }
+.payment-crypto-list { display: grid; gap: .65rem; }
+.payment-crypto-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .4rem; padding: .75rem; border: 1px solid #26364f; border-radius: 12px; background: #121d30; font-size: .8rem; }
+.payment-crypto-row code { grid-column: 1 / -1; overflow-wrap: anywhere; user-select: all; color: #a9b7d0; font-size: .72rem; }
+.payment-crypto-actions { display: flex; gap: .6rem; margin-top: .9rem; }
+.payment-crypto button { min-height: 36px; padding: .45rem .7rem; border: 1px solid #2b4f95; border-radius: 9px; color: #f1f5fd; background: #0d1726; font: inherit; font-size: .76rem; font-weight: 700; cursor: pointer; }
+.payment-crypto-actions button { flex: 1; min-height: 42px; }
+.payment-crypto .payment-crypto-telegram { background: #2563eb; }

@@ -377,7 +377,7 @@ export function registerPayjsrRoutes(app, { siteName, getVideoForCheckout, getAl
           return res.status(404).send('This video is unavailable for purchase.');
         }
       }
-      const amountNumber = isBundle ? 150 : Number(video.price);
+      const amountNumber = isBundle ? 130 : Number(video.price);
       if (!Number.isFinite(amountNumber) || amountNumber <= 0) {
         return res.status(400).send('Missing or invalid amount');
       }
@@ -503,14 +503,14 @@ export function registerPayjsrRoutes(app, { siteName, getVideoForCheckout, getAl
       if (String(session.metadata?.bundle || '').toLowerCase() === 'all') {
         if (typeof recordPayjsrPurchase === 'function') {
           try {
-            await recordPayjsrPurchase(session, { title: 'All videos and folders', bundle: 'all', reference, amount: session.amount, currency: session.currency });
+            await recordPayjsrPurchase(session, { title: 'BEST SELLER PACK 1TB', bundle: 'all', reference, amount: session.amount, currency: session.currency });
           } catch (saveError) {
             console.error('PayJSR purchase save failed:', saveError.message);
           }
         }
         return res.json({
           ok: true,
-          title: 'All videos and folders',
+          title: 'BEST SELLER PACK 1TB',
           amount: session.amount,
           currency: session.currency,
           delivery_via_telegram: true,
